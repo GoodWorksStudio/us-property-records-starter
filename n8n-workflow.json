@@ -1,0 +1,146 @@
+{
+  "name": "Good Works Studio - US County Property Records to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## US County Property Records to Google Sheets\n\nBy **Good Works Studio**. Queries **Property Records: NYC, San Francisco & Cook County (MCP)** and appends normalized parcel/assessor records to Google Sheets.\n\n### Setup\n1. Open **Run US Property Records** and select the credential **Apify Bearer Auth** (Header Auth: `Authorization` = `Bearer YOUR_APIFY_TOKEN`).\n2. Open **Google Sheets Append Row**, connect Google Sheets, and set `YOUR_GOOGLE_SHEET_ID`.\n3. Add a header row: county, state, parcelId, address, zipCode, ownerName, propertyClass, yearBuilt, assessedLandValue, assessedBuildingValue, assessedTotalValue, lotAreaSqFt, buildingAreaSqFt, zoning, taxYear, sourceUrl.\n4. Set `counties` (`nyc`, `san_francisco`, `cook_county_il`) and your filter (`zipCode`, `address`, `parcelId`, or `ownerName`).\n\n### Pricing\n$0.005/run + $0.015/record (100 records = $1.51).\nStore: https://apify.com/goodworksstudio/us-county-property-records-mcp",
+        "height": 540,
+        "width": 460,
+        "color": 4
+      },
+      "id": "prop-note",
+      "name": "Setup and expected output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "prop-manual",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/goodworksstudio~us-county-property-records-mcp/run-sync-get-dataset-items?memory=512",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"counties\": [\"nyc\"], \"zipCode\": \"10001\", \"maxItems\": 25}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "prop-http",
+      "name": "Run US Property Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "county": "={{ $json.county }}",
+            "state": "={{ $json.state }}",
+            "parcelId": "={{ $json.parcelId }}",
+            "address": "={{ $json.address }}",
+            "zipCode": "={{ $json.zipCode }}",
+            "ownerName": "={{ $json.ownerName }}",
+            "propertyClass": "={{ $json.propertyClass }}",
+            "yearBuilt": "={{ $json.yearBuilt }}",
+            "assessedLandValue": "={{ $json.assessedLandValue }}",
+            "assessedBuildingValue": "={{ $json.assessedBuildingValue }}",
+            "assessedTotalValue": "={{ $json.assessedTotalValue }}",
+            "lotAreaSqFt": "={{ $json.lotAreaSqFt }}",
+            "buildingAreaSqFt": "={{ $json.buildingAreaSqFt }}",
+            "zoning": "={{ $json.zoning }}",
+            "taxYear": "={{ $json.taxYear }}",
+            "sourceUrl": "={{ $json.sourceUrl }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "prop-sheets",
+      "name": "Google Sheets Append Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Run US Property Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run US Property Records": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets Append Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

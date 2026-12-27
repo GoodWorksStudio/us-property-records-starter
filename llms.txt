@@ -1,0 +1,27 @@
+# Property Records: NYC, San Francisco & Cook County (MCP)
+
+> Normalized assessor and property tax-roll records for New York City (all 5 boroughs), San Francisco, and Cook County, Illinois (Chicago), by Good Works Studio.
+
+## Who it is for
+
+Real estate investors, title and underwriting analysts, commercial brokers, and AI agents looking up parcel details without scraping fragile county web portals.
+
+## Problem it solves
+
+Each county publishes assessor records in a different schema and portal. This Actor queries official open data for NYC PLUTO, San Francisco Assessor, and Cook County IL Assessor and returns one normalized flat JSON/CSV schema with parcel ID, address, owner name (NYC), assessed land/building/total values, square footage, year built, property class, zoning, and source link.
+
+## Links
+
+- Apify Store: https://apify.com/goodworksstudio/us-county-property-records-mcp
+- Apify MCP, pinned to this Actor: https://mcp.apify.com?tools=goodworksstudio/us-county-property-records-mcp
+- Publisher: Good Works Studio
+
+## Pricing
+
+Pay per event. $0.005 per run plus $0.015 per property record returned.
+100 property records = $1.51 ($0.005 run start + $0.015 x 100).
+No subscription. No proxies required.
+
+## Verified example
+
+From a verified run on December 27, 2026: NYC Manhattan parcel 1008000057 (130 WEST 25 STREET, ZIP 10001, owner 25 BUILDING ASSOCIATES, propertyClass O6, built 1910, assessedTotalValue $5,953,950, buildingAreaSqFt 49,237, zoning M1-8A/R11).

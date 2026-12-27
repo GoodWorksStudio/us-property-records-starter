@@ -1,0 +1,7 @@
+{
+  "counties": [
+    "nyc"
+  ],
+  "zipCode": "10001",
+  "maxItems": 25
+}

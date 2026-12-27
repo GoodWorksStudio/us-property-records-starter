@@ -1,0 +1,4 @@
+county,state,parcelId,address,zipCode,ownerName,propertyClass,yearBuilt,assessedLandValue,assessedBuildingValue,assessedTotalValue,lotAreaSqFt,buildingAreaSqFt,zoning,taxYear,sourceUrl
+New York City (MN),NY,1008000057,130 WEST 25 STREET,10001,25 BUILDING ASSOCIATES,O6,1910,756000,5197950,5953950,4075,49237,M1-8A/R11,26v3,https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
+New York City (MN),NY,1008010061,134 WEST 26 STREET,10001,134 40 W 26 ST OWNRS CORP,O6,1911,1773000,6391350,8164350,8023,95069,M1-8A/R11,26v3,https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
+New York City (MN),NY,1008000065,150 WEST 25 STREET,10001,DEZER PROPERTIES 146 LLC,O6,1911,1368000,5247900,6615900,5497,66528,M1-8A/R11,26v3,https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
