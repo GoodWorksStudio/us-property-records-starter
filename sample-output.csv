@@ -1,4 +1,7 @@
-county,state,parcelId,address,zipCode,ownerName,propertyClass,yearBuilt,assessedLandValue,assessedBuildingValue,assessedTotalValue,lotAreaSqFt,buildingAreaSqFt,zoning,taxYear,sourceUrl
-New York City (MN),NY,1008000057,130 WEST 25 STREET,10001,25 BUILDING ASSOCIATES,O6,1910,756000,5197950,5953950,4075,49237,M1-8A/R11,26v3,https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
-New York City (MN),NY,1008010061,134 WEST 26 STREET,10001,134 40 W 26 ST OWNRS CORP,O6,1911,1773000,6391350,8164350,8023,95069,M1-8A/R11,26v3,https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
-New York City (MN),NY,1008000065,150 WEST 25 STREET,10001,DEZER PROPERTIES 146 LLC,O6,1911,1368000,5247900,6615900,5497,66528,M1-8A/R11,26v3,https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
+county,state,parcelId,address,city,zipCode,ownerName,taxpayerName,mailingAddress,propertyClass,yearBuilt,assessedTotalValue,marketValue,taxClass,lastSaleDate,lastSalePrice,lastSaleBuyer,lastSaleSeller,zoning,taxYear
+Cook County (South Chicago),IL,17281070131018,2322 S CANAL ST 407,CHICAGO,60616,HAIQING XIONG,HAIQING XIONG,"636 FLOCK AVE, NAPERVILLE, IL, 60565",299,,28384,,,2026-11-25,324900,YU JIAN LAO,HAIQING XIONG,NBHD-76030,2026
+New York City (QN),NY,4006250044,33-08 30 AVENUE,,11103,33-08 30TH AVE LAST BUY LLC,,,K4,1925,439650,977000,4,2021-07-20,2500000,,,C4-2A,26v3
+New York City (QN),NY,4006250046,33-12 30 AVENUE,,11103,TK 33-12 30TH AVE LLC,,,K4,1925,479700,1066000,4,2025-10-23,2400000,,,C4-2A,26v3
+New York City (QN),NY,4006250051,30-14 34 STREET,,11103,ARCADIA AC LLC,,,B1,1901,118800,1980000,1,2016-09-30,850000,,,R6A,26v3
+San Francisco County,CA,0235008,8 CALIFORNIA ST,San Francisco,,,,,Office,1908,8273357,,,,,,,C3O,2025
+San Francisco County,CA,0235009,20 CALIFORNIA ST,San Francisco,,,,,Office,1908,52087093,,,2015-09-23,,,,C3O,2025

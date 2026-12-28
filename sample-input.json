@@ -2,6 +2,8 @@
   "counties": [
     "nyc"
   ],
-  "zipCode": "10001",
+  "zipCode": "11103",
+  "onlyNewOrChanged": true,
+  "monitorKey": "weekly-astoria-11103",
   "maxItems": 25
 }

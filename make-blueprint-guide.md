@@ -22,7 +22,9 @@ Add **HTTP → Make a request**.
 ```json
 {
   "counties": ["nyc"],
-  "zipCode": "10001",
+  "zipCode": "11103",
+  "onlyNewOrChanged": true,
+  "monitorKey": "weekly-astoria-11103",
   "maxItems": 25
 }
 ```
@@ -33,6 +35,10 @@ Turn on **Parse response**.
 
 Add an **Iterator** on the HTTP array, then **Google Sheets → Add a Row**.
 
-Map: `county`, `state`, `parcelId`, `address`, `zipCode`, `ownerName`, `propertyClass`, `yearBuilt`, `assessedLandValue`, `assessedBuildingValue`, `assessedTotalValue`, `lotAreaSqFt`, `buildingAreaSqFt`, `zoning`, `taxYear`, `sourceUrl`.
+Map: `county`, `state`, `parcelId`, `address`, `city`, `zipCode`, `ownerName`, `taxpayerName`, `mailingAddress`, `assessedTotalValue`, `marketValue`, `lastSaleDate`, `lastSalePrice`, `lastSaleBuyer`, `changeType`, `zoning`, `sourceUrl`.
 
-Cost is $0.005 per run plus $0.015 per property record returned (100 records = $1.51).
+With `onlyNewOrChanged: true`, each scheduled run returns only parcels that are new or changed under that `monitorKey`, and unchanged parcels are not charged.
+
+**Zapier:** Schedule → Webhooks "POST" to the same URL with the same headers and body → Google Sheets or CRM "Create Record".
+
+Cost is $0.005 per run plus $0.015 per property record returned (100 records = $1.505).

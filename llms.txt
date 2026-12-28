@@ -1,14 +1,16 @@
-# Property Records: NYC, San Francisco & Cook County (MCP)
+# NYC, SF & Cook County Property Records: Owner & Last Sale
 
-> Normalized assessor and property tax-roll records for New York City (all 5 boroughs), San Francisco, and Cook County, Illinois (Chicago), by Good Works Studio.
+> Joined public property records for New York City (all 5 boroughs), San Francisco, and Cook County, Illinois (Chicago), by Good Works Studio.
 
 ## Who it is for
 
-Real estate investors, title and underwriting analysts, commercial brokers, and AI agents looking up parcel details without scraping fragile county web portals.
+Real estate investors, wholesalers, title and underwriting analysts, brokers, PropTech data teams, and AI agents.
 
-## Problem it solves
+## What it returns
 
-Each county publishes assessor records in a different schema and portal. This Actor queries official open data for NYC PLUTO, San Francisco Assessor, and Cook County IL Assessor and returns one normalized flat JSON/CSV schema with parcel ID, address, owner name (NYC), assessed land/building/total values, square footage, year built, property class, zoning, and source link.
+One normalized row per parcel joining parcel, assessment, owner or taxpayer, and last recorded sale data: parcelId, address, city, zipCode, ownerName, taxpayerName, mailingAddress, assessed values, marketValue (NYC), lastSaleDate, lastSalePrice, lastSaleBuyer and seller (Cook County), zoning, and an archive-ready auditReceipt listing the sources used.
+
+Change Monitor mode (onlyNewOrChanged: true, with a monitorKey) returns only parcels that are new or changed since the previous run. Unchanged parcels are skipped before push and not charged.
 
 ## Links
 
@@ -19,9 +21,9 @@ Each county publishes assessor records in a different schema and portal. This Ac
 ## Pricing
 
 Pay per event. $0.005 per run plus $0.015 per property record returned.
-100 property records = $1.51 ($0.005 run start + $0.015 x 100).
-No subscription. No proxies required.
+100 joined property records = $1.505 ($0.005 run start + $0.015 x 100).
+Empty lookups are not charged per record.
 
 ## Verified example
 
-From a verified run on December 27, 2026: NYC Manhattan parcel 1008000057 (130 WEST 25 STREET, ZIP 10001, owner 25 BUILDING ASSOCIATES, propertyClass O6, built 1910, assessedTotalValue $5,953,950, buildingAreaSqFt 49,237, zoning M1-8A/R11).
+From a verified 512 MB run on December 27, 2026: Cook County PIN 17281070131018, 2322 S CANAL ST 407, Chicago 60616, owner and taxpayer HAIQING XIONG, assessed total $28,384, last sale 2026-11-25 for $324,900, buyer YU JIAN LAO. NYC BBL 4006250046, 33-12 30 AVENUE, assessed total $479,700, market value $1,066,000, last sale 2025-10-23 for $2,400,000.
