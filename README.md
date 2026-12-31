@@ -1,5 +1,7 @@
 # NYC, SF & Cook County Property Records: Owner & Last Sale — Starter Kit
 
+More Good Works Studio tools & free sample: https://goodworksstudio.github.io
+
 By **Good Works Studio**.
 
 Starter kit for **[NYC, SF & Cook County Property Records: Owner & Last Sale](https://apify.com/goodworksstudio/us-county-property-records-mcp)** on Apify Store: ready-to-import n8n workflow, Make.com setup guide, pinned MCP config, and verified sample output (JSON + CSV).
